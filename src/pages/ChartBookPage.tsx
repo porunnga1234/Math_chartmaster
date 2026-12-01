@@ -3,6 +3,7 @@ import { Bookmark, ChevronDown, ChevronUp, Play, Search } from 'lucide-react';
 import type { QuestionItem, SubjectId } from '../types/question';
 import type { StudyMode, StudyStoreData } from '../types/progress';
 import { MathText } from '../components/common/MathText';
+import { InteractiveVisualPanel } from '../components/visuals/InteractiveVisualPanel';
 import { getCategoryLabel, getSubjectLabel } from '../services/dataLoader';
 import { isApproachMastered, needsReview } from '../services/progressStore';
 
@@ -195,7 +196,11 @@ export const ChartBookPage: React.FC<ChartBookPageProps> = ({
                   onClick={() => setExpandedId(isExpanded ? null : q.id)}
                 >
                   {isExpanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
-                  {isExpanded ? '問題・指針を閉じる' : '問題文・指針・別解を見る'}
+                  {isExpanded
+                    ? '問題・指針を閉じる'
+                    : q.interactiveVisual
+                      ? '問題文・指針・動かせる図を見る'
+                      : '問題文・指針・別解を見る'}
                 </button>
                 <button
                   type="button"
@@ -239,6 +244,9 @@ export const ChartBookPage: React.FC<ChartBookPageProps> = ({
                     </strong>
                     <MathText text={q.approachCore.pointerDetail} />
                   </div>
+                  {q.interactiveVisual && (
+                    <InteractiveVisualPanel visual={q.interactiveVisual} />
+                  )}
                   {q.alternativeApproaches.map((alt) => (
                     <div
                       key={alt.id}

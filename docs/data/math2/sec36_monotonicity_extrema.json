@@ -267,7 +267,29 @@
           "explanation": "関数の一部だけに絶対値がついている問題にもそのまま通用する万能な定石です。"
         }
       ],
-      "tags": ["微分法", "絶対値とグラフ", "対称折り返し"]
+      "tags": ["微分法", "絶対値とグラフ", "対称折り返し"],
+      "interactiveVisual": {
+        "type": "function_graph",
+        "title": "$x$ 軸より下側を折り返す操作を観察",
+        "description": "スライダー $t$ を $0$ から $1$ へ動かすと、$y=x^3-x^2$（破線）の $y<0$ の部分が $x$ 軸に関して対称に折り返され、$y=|x^3-x^2|$ のグラフになる様子がわかる。",
+        "params": [
+          { "name": "t", "label": "折り返し $t$", "min": 0, "max": 1, "step": 0.05, "value": 1 }
+        ],
+        "xRange": [-0.8, 1.5],
+        "yRange": [-0.4, 0.5],
+        "curves": [
+          { "expr": "x^3 - x^2", "label": "$y=x^3-x^2$", "color": "muted", "dashed": true },
+          { "expr": "(x^3 - x^2) * (1 - 2 * t * (x^3 - x^2 < 0))", "label": "折り返し後の曲線", "color": "primary" }
+        ],
+        "points": [
+          { "x": "0", "y": "0", "label": "(0, 0)", "color": "secondary" },
+          { "x": "2/3", "y": "(-4/27) * (1 - 2 * t)", "label": "極値点", "color": "accent" },
+          { "x": "1", "y": "0", "label": "尖点 (1, 0)", "color": "danger" }
+        ],
+        "readouts": [
+          { "label": "$x=\\frac{2}{3}$ の $y$ 座標", "expr": "(-4/27) * (1 - 2 * t)", "digits": 3 }
+        ]
+      }
     },
     {
       "id": "math2-ex213",
@@ -399,7 +421,25 @@
         ]
       },
       "alternativeApproaches": [],
-      "tags": ["微分法", "極値をもつ条件", "判別式"]
+      "tags": ["微分法", "極値をもつ条件", "判別式"],
+      "interactiveVisual": {
+        "type": "function_graph",
+        "title": "定数 $a$ を動かして極値の有無と $f'(x)$ の符号変化を観察",
+        "description": "(1) の $f(x)=x^3-6x^2+6ax$（実線）と導関数 $f'(x)=3x^2-12x+6a$（破線）を表示。$a$ を動かすと、$a=2$（$D=0$）を境に $f'(x)$ が $x$ 軸と交わらなくなり、$f(x)$ の山・谷が消えることがわかる。",
+        "params": [
+          { "name": "a", "label": "$a$", "min": -2, "max": 5, "step": 0.1, "value": 1 }
+        ],
+        "xRange": [-2, 6],
+        "yRange": [-20, 25],
+        "curves": [
+          { "expr": "x^3 - 6*x^2 + 6*a*x", "label": "$y=f(x)$", "color": "primary" },
+          { "expr": "3*x^2 - 12*x + 6*a", "label": "$y=f'(x)$", "color": "accent", "dashed": true }
+        ],
+        "readouts": [
+          { "label": "定数 $a$", "expr": "a", "digits": 1 },
+          { "label": "$\\frac{D}{4}=4-2a$", "expr": "4 - 2*a", "digits": 2 }
+        ]
+      }
     },
     {
       "id": "math2-ex215",
@@ -474,7 +514,35 @@
           "explanation": "$(6-X)^3$ を展開するよりも $(t+3)^3$ の方が圧倒的に計算しやすく、2次の項と定数項が綺麗に消えて $t^3-12t$（奇数次のみ）になるため検算も一瞬です！"
         }
       ],
-      "tags": ["微分法", "3次関数の対称性", "変曲点", "軌跡・移動"]
+      "tags": ["微分法", "3次関数の対称性", "変曲点", "軌跡・移動"],
+      "interactiveVisual": {
+        "type": "function_graph",
+        "title": "点 $\\mathrm{M}(3,-2)$ に関する点対称性を観察",
+        "description": "スライダー $t$ を動かすと、曲線上の点 $\\mathrm{P}(3+t, f(3+t))$ と点 $\\mathrm{P}'(3-t, f(3-t))$ が中点 $\\mathrm{M}(3,-2)$ を挟んで常に対称な位置を動くことがわかる。",
+        "params": [
+          { "name": "t", "label": "$t$", "min": -3.2, "max": 3.2, "step": 0.1, "value": 2 }
+        ],
+        "vars": [
+          { "name": "x1", "expr": "3 + t" },
+          { "name": "y1", "expr": "(3+t)^3 - 9*(3+t)^2 + 15*(3+t) + 7" },
+          { "name": "x2", "expr": "3 - t" },
+          { "name": "y2", "expr": "(3-t)^3 - 9*(3-t)^2 + 15*(3-t) + 7" }
+        ],
+        "xRange": [-1, 7],
+        "yRange": [-25, 22],
+        "curves": [
+          { "expr": "x^3 - 9*x^2 + 15*x + 7", "label": "$y=f(x)$", "color": "primary" }
+        ],
+        "points": [
+          { "x": "3", "y": "-2", "label": "M(3, -2)", "color": "danger" },
+          { "x": "x1", "y": "y1", "label": "P", "color": "accent" },
+          { "x": "x2", "y": "y2", "label": "P'", "color": "secondary" }
+        ],
+        "readouts": [
+          { "label": "中点の $x$ 座標", "expr": "(x1 + x2)/2", "digits": 2 },
+          { "label": "中点の $y$ 座標", "expr": "(y1 + y2)/2", "digits": 2 }
+        ]
+      }
     },
     {
       "id": "math2-ex216",
@@ -550,7 +618,32 @@
           "explanation": "対称式変形の計算を丸ごとスキップできる超強力な時短テクニックです！特に本問のような穴埋め形式や検算で絶大な威力を発揮します。"
         }
       ],
-      "tags": ["微分法", "極値の和", "解と係数の関係", "対称式"]
+      "tags": ["微分法", "極値の和", "解と係数の関係", "対称式"],
+      "interactiveVisual": {
+        "type": "function_graph",
+        "title": "定数 $a$ と極大値・極小値の和（対称中心の高さ）",
+        "description": "スライダー $a$ を動かしてみよう。$0\\leqq a\\leqq 3$ では極値をもたず（$a=0$ は不適！）、$a=4.5$ のとき極大点と極小点の中点（変曲点）が直線 $y=1$ 上にのって $f(\\alpha)+f(\\beta)=2$ になる。",
+        "params": [
+          { "name": "a", "label": "$a$", "min": -2, "max": 6, "step": 0.1, "value": 4.5 }
+        ],
+        "vars": [
+          { "name": "xm", "expr": "-a/3" },
+          { "name": "ym", "expr": "(-a/3)^3 + a*(-a/3)^2 + a*(-a/3) + 1" }
+        ],
+        "xRange": [-5, 3],
+        "yRange": [-10, 12],
+        "curves": [
+          { "expr": "x^3 + a*x^2 + a*x + 1", "label": "$y=f(x)$", "color": "primary" },
+          { "expr": "1", "label": "$y=1$", "color": "accent", "dashed": true }
+        ],
+        "points": [
+          { "x": "xm", "y": "ym", "label": "対称中心", "color": "danger" }
+        ],
+        "readouts": [
+          { "label": "$\\frac{D}{4}=a(a-3)$", "expr": "a*(a-3)", "digits": 2 },
+          { "label": "$2f(-\\frac{a}{3})$", "expr": "2*ym", "digits": 2 }
+        ]
+      }
     },
     {
       "id": "math2-ex217",
@@ -689,7 +782,27 @@
         ]
       },
       "alternativeApproaches": [],
-      "tags": ["微分法", "4次関数の極値条件", "重解の見落とし注意", "頻出難問"]
+      "tags": ["微分法", "4次関数の極値条件", "重解の見落とし注意", "頻出難問"],
+      "interactiveVisual": {
+        "type": "function_graph",
+        "title": "定数 $k$ を動かして4次関数の極大値が消える瞬間を観察",
+        "description": "スライダー $k$ を動かしてみよう。$0<k<1$ ではW字型で極大値をもつが、$k\\geqq 1$（$D\\leqq 0$）だけでなく $k=0$（$x=0$ が2重解）でもちょうど極大値が消えることがわかる。",
+        "params": [
+          { "name": "k", "label": "$k$", "min": -0.5, "max": 2, "step": 0.05, "value": 0.5 }
+        ],
+        "xRange": [-2, 6.5],
+        "yRange": [-200, 100],
+        "curves": [
+          { "expr": "x^4 - 8*x^3 + 18*k*x^2", "label": "$y=f(x)$", "color": "primary" }
+        ],
+        "points": [
+          { "x": "0", "y": "0", "label": "(0, 0)", "color": "danger" }
+        ],
+        "readouts": [
+          { "label": "定数 $k$", "expr": "k", "digits": 2 },
+          { "label": "$\\frac{D}{4}=9-9k$", "expr": "9 - 9*k", "digits": 2 }
+        ]
+      }
     }
   ]
 }

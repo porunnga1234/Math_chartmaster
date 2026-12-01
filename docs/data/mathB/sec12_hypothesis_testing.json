@@ -69,7 +69,30 @@
         ]
       },
       "alternativeApproaches": [],
-      "tags": ["仮説検定", "母比率の検定", "両側検定"]
+      "tags": ["仮説検定", "母比率の検定", "両側検定"],
+      "interactiveVisual": {
+        "type": "normal_dist",
+        "title": "両側検定の棄却域と観測値 $Z$",
+        "description": "境界 $z_0$（$5\\%: 1.96$、$1\\%: 2.58$）や $1$ の目の回数 $X$ を動かして、$X=95$（$Z=-2.50$）が両側棄却域に入ることを視覚的に確認しよう。",
+        "params": [
+          { "name": "z0", "label": "境界 $z_0$", "min": 1.0, "max": 3.0, "step": 0.01, "value": 1.96 },
+          { "name": "obs", "label": "観測値 $X$", "min": 80, "max": 160, "step": 1, "value": 95 }
+        ],
+        "vars": [
+          { "name": "zObs", "expr": "(obs - 120) / 10" }
+        ],
+        "mean": "0",
+        "sd": "1",
+        "region": "tails",
+        "lower": "-z0",
+        "upper": "z0",
+        "showZAxis": true,
+        "xLabel": "Z",
+        "marker": { "x": "zObs", "label": "観測値 Z" },
+        "readouts": [
+          { "label": "検定統計量 $Z$", "expr": "zObs", "digits": 2 }
+        ]
+      }
     },
     {
       "id": "mathB-ex093",
@@ -133,7 +156,30 @@
         ]
       },
       "alternativeApproaches": [],
-      "tags": ["仮説検定", "母比率の検定", "片側検定"]
+      "tags": ["仮説検定", "母比率の検定", "片側検定"],
+      "interactiveVisual": {
+        "type": "normal_dist",
+        "title": "右片側検定の棄却域と有意水準（$5\\%$ vs $1\\%$）",
+        "description": "境界 $z_0$ を $1.64$（有意水準 $5\\%$）から $2.33$（有意水準 $1\\%$）へ動かすと、観測値 $Z=1.75$（$X=334$）が棄却域の内から外へ移る様子を確認しよう。",
+        "params": [
+          { "name": "z0", "label": "境界 $z_0$", "min": 1.0, "max": 3.0, "step": 0.01, "value": 1.64 },
+          { "name": "obs", "label": "発芽数 $X$", "min": 300, "max": 350, "step": 1, "value": 334 }
+        ],
+        "vars": [
+          { "name": "zObs", "expr": "(obs - 320) / 8" }
+        ],
+        "mean": "0",
+        "sd": "1",
+        "region": "upper",
+        "lower": "0",
+        "upper": "z0",
+        "showZAxis": true,
+        "xLabel": "Z",
+        "marker": { "x": "zObs", "label": "観測値 Z" },
+        "readouts": [
+          { "label": "検定統計量 $Z$", "expr": "zObs", "digits": 2 }
+        ]
+      }
     },
     {
       "id": "mathB-ex094",
@@ -198,7 +244,34 @@
         "reviewNotes": "母標準偏差 $\\sigma$ が未知の場合でも、標本サイズ $n$ が十分大きければ $\\sigma$ の代わりに標本標準偏差 $s$ を用いて同様に検定できます。"
       },
       "alternativeApproaches": [],
-      "tags": ["仮説検定", "母平均の検定", "標本平均の分布", "両側検定"]
+      "tags": ["仮説検定", "母平均の検定", "標本平均の分布", "両側検定"],
+      "interactiveVisual": {
+        "type": "normal_dist",
+        "title": "母平均の両側検定（標本平均 $\\overline{X}$ の分布と観測値）",
+        "description": "標本平均 $\\overline{X}$ や標本サイズ $n$ を動かして、$n=64$ で標準誤差 $\\frac{9.6}{\\sqrt{64}}=1.2$ となり観測値 $252\\,\\mathrm{g}$（$Z=-2.50$）が両側 $5\\%$ 棄却域に入ることを確認しよう。",
+        "params": [
+          { "name": "xbar", "label": "標本平均 $\\overline{X}\\,(\\mathrm{g})$", "min": 248, "max": 262, "step": 0.5, "value": 252 },
+          { "name": "n", "label": "標本の大きさ $n$", "min": 16, "max": 144, "step": 16, "value": 64 }
+        ],
+        "vars": [
+          { "name": "se", "expr": "9.6 / sqrt(n)" },
+          { "name": "lo", "expr": "255 - 1.96 * se" },
+          { "name": "hi", "expr": "255 + 1.96 * se" },
+          { "name": "zObs", "expr": "(xbar - 255) / se" }
+        ],
+        "mean": "255",
+        "sd": "se",
+        "region": "tails",
+        "lower": "lo",
+        "upper": "hi",
+        "showZAxis": true,
+        "xLabel": "標本平均 X̄ (g)",
+        "marker": { "x": "xbar", "label": "観測値 X̄" },
+        "readouts": [
+          { "label": "標準誤差 $\\frac{\\sigma}{\\sqrt{n}}$", "expr": "se", "digits": 2 },
+          { "label": "検定統計量 $Z$", "expr": "zObs", "digits": 2 }
+        ]
+      }
     }
   ]
 }

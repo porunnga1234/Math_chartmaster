@@ -221,7 +221,27 @@
         "reviewNotes": "符号ミスを防ぐ最大のコツは、頭の中だけで処理せず必ず小さなベル型曲線と $z=0$ の縦線をかいて面積の位置関係を確かめることです。"
       },
       "alternativeApproaches": [],
-      "tags": ["正規分布", "標準化", "正規分布表"]
+      "tags": ["正規分布", "標準化", "正規分布表"],
+      "interactiveVisual": {
+        "type": "normal_dist",
+        "title": "正規分布 $N(36, 4^2)$ と標準化 $Z=\\frac{X-36}{4}$",
+        "description": "下端 $a$・上端 $b$ を動かして、$X$ 軸の区間と $Z$ 軸の区間が対応し、$0$ をまたぐと面積が $p(|z_1|)+p(z_2)$ になることを確認しよう（(2)(イ) は $a=30,\\ b=38$）。",
+        "params": [
+          { "name": "lo", "label": "下端 $a$", "min": 24, "max": 36, "step": 1, "value": 30 },
+          { "name": "hi", "label": "上端 $b$", "min": 36, "max": 48, "step": 1, "value": 38 }
+        ],
+        "mean": "36",
+        "sd": "4",
+        "region": "between",
+        "lower": "lo",
+        "upper": "hi",
+        "showZAxis": true,
+        "xLabel": "X",
+        "readouts": [
+          { "label": "下端 $Z$", "expr": "(lo - 36) / 4", "digits": 2 },
+          { "label": "上端 $Z$", "expr": "(hi - 36) / 4", "digits": 2 }
+        ]
+      }
     },
     {
       "id": "mathB-ex081",
@@ -285,7 +305,25 @@
         ]
       },
       "alternativeApproaches": [],
-      "tags": ["正規分布", "標準化", "正規分布表の逆引き"]
+      "tags": ["正規分布", "標準化", "正規分布表の逆引き"],
+      "interactiveVisual": {
+        "type": "normal_dist",
+        "title": "身長分布 $N(170.9, 5.4^2)$ と上位割合の逆引き",
+        "description": "基準値 $c$ を動かして、$c=175.0$ で約 $22.4\\%$（(1)）、$c=180.4$ で上位約 $4\\%$（(3)）になることを確かめよう。",
+        "params": [
+          { "name": "c", "label": "基準身長 $c\\,(\\mathrm{cm})$", "min": 160, "max": 190, "step": 0.1, "value": 180.4 }
+        ],
+        "mean": "170.9",
+        "sd": "5.4",
+        "region": "upper",
+        "lower": "170.9",
+        "upper": "c",
+        "showZAxis": true,
+        "xLabel": "身長 X (cm)",
+        "readouts": [
+          { "label": "標準化 $Z$", "expr": "(c - 170.9) / 5.4", "digits": 2 }
+        ]
+      }
     },
     {
       "id": "mathB-ex082",
@@ -349,7 +387,27 @@
         ]
       },
       "alternativeApproaches": [],
-      "tags": ["二項分布", "正規近似", "標準化", "反復試行"]
+      "tags": ["二項分布", "正規近似", "標準化", "反復試行"],
+      "interactiveVisual": {
+        "type": "normal_dist",
+        "title": "二項分布 $B\\left(1600, \\frac{1}{10}\\right)$ の正規近似 $N(160, 12^2)$",
+        "description": "正解者数の範囲 $[a, b]$ を動かして、平均 $160$・標準偏差 $12$ の正規分布で $130\\leqq X\\leqq 175$ の確率が約 $0.89$ になることを確認しよう。",
+        "params": [
+          { "name": "lo", "label": "下限 $a$ (人)", "min": 120, "max": 160, "step": 1, "value": 130 },
+          { "name": "hi", "label": "上限 $b$ (人)", "min": 160, "max": 200, "step": 1, "value": 175 }
+        ],
+        "mean": "160",
+        "sd": "12",
+        "region": "between",
+        "lower": "lo",
+        "upper": "hi",
+        "showZAxis": true,
+        "xLabel": "正解者数 X (人)",
+        "readouts": [
+          { "label": "下限 $Z$", "expr": "(lo - 160) / 12", "digits": 2 },
+          { "label": "上限 $Z$", "expr": "(hi - 160) / 12", "digits": 2 }
+        ]
+      }
     }
   ]
 }

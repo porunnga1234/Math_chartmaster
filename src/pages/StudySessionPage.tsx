@@ -22,6 +22,7 @@ import type {
   StudyStoreData,
 } from '../types/progress';
 import { MathText } from '../components/common/MathText';
+import { InteractiveVisualPanel } from '../components/visuals/InteractiveVisualPanel';
 import {
   getCategoryLabel,
   getSubjectLabel,
@@ -406,6 +407,11 @@ export const StudySessionPage: React.FC<StudySessionPageProps> = ({
                 </div>
               </div>
 
+              {/* Interactive Graph / Vector Visualizer */}
+              {question.interactiveVisual && (
+                <InteractiveVisualPanel visual={question.interactiveVisual} />
+              )}
+
               {/* Other Distractors Review Accordion */}
               <OtherChoicesAccordion
                 choices={displayedChoices}
@@ -703,6 +709,11 @@ export const StudySessionPage: React.FC<StudySessionPageProps> = ({
                   <MathText text={question.approachCore.pointerDetail} />
                 </div>
               </div>
+
+              {/* Interactive Graph / Vector Visualizer */}
+              {question.interactiveVisual && (
+                <InteractiveVisualPanel visual={question.interactiveVisual} />
+              )}
 
               {/* Alternative Solutions in Practice Mode */}
               {hasAlternatives && (

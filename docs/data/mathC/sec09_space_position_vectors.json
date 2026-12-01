@@ -67,7 +67,51 @@
         ]
       },
       "alternativeApproaches": [],
-      "tags": ["空間ベクトル", "2直線の交点", "係数比較", "1次独立"]
+      "tags": ["空間ベクトル", "2直線の交点", "係数比較", "1次独立"],
+      "interactiveVisual": {
+        "type": "vector_3d",
+        "title": "空間の2直線 $\\mathrm{PQ},\\ \\mathrm{RS}$ の交点 $\\mathrm{T}$",
+        "description": "線分 $\\mathrm{PQ}$ 上の点 $\\mathrm{T}_1$（比 $s$）と線分 $\\mathrm{SR}$ 上の点 $\\mathrm{T}_2$（比 $t$）を動かしてみよう。$s=\\frac{1}{5}=0.20,\\ t=\\frac{8}{15}\\approx 0.53$ のとき2点が一致し、交点 $\\mathrm{T}$ になる。",
+        "params": [
+          { "name": "s", "label": "$s$（$\\mathrm{PQ}$ 上）", "min": 0, "max": 1, "step": 0.02, "value": 0.2 },
+          { "name": "t", "label": "$t$（$\\mathrm{SR}$ 上）", "min": 0, "max": 1, "step": 0.02, "value": 0.54 }
+        ],
+        "vars": [
+          { "name": "t1x", "expr": "(1-s)*1.5 + s*(0.6/3 + 2*0.9/3)" },
+          { "name": "t1y", "expr": "s*(2.8/3 + 2*0.9/3)" },
+          { "name": "t1z", "expr": "s*(2*2.7/3)" },
+          { "name": "t2x", "expr": "(1-t)*(6*3/7 + 0.6/7) + t*(0.9/4)" },
+          { "name": "t2y", "expr": "(1-t)*(2.8/7) + t*(0.9/4)" },
+          { "name": "t2z", "expr": "t*(2.7/4)" }
+        ],
+        "points": [
+          { "name": "O", "coord": ["0", "0", "0"], "color": "muted" },
+          { "name": "A", "coord": ["3", "0", "0"], "color": "primary" },
+          { "name": "B", "coord": ["0.6", "2.8", "0"], "color": "primary" },
+          { "name": "C", "coord": ["0.9", "0.9", "2.7"], "color": "primary" },
+          { "name": "P", "coord": ["1.5", "0", "0"], "color": "secondary" },
+          { "name": "Q", "coord": ["0.8", "1.5333", "1.8"], "color": "secondary" },
+          { "name": "R", "coord": ["0.225", "0.225", "0.675"], "color": "accent" },
+          { "name": "S", "coord": ["2.6571", "0.4", "0"], "color": "accent" },
+          { "name": "T1", "coord": ["t1x", "t1y", "t1z"], "color": "danger" },
+          { "name": "T2", "coord": ["t2x", "t2y", "t2z"], "color": "success" }
+        ],
+        "segments": [
+          { "from": "O", "to": "A", "color": "muted" },
+          { "from": "O", "to": "B", "color": "muted" },
+          { "from": "O", "to": "C", "color": "muted" },
+          { "from": "A", "to": "B", "color": "muted" },
+          { "from": "B", "to": "C", "color": "muted" },
+          { "from": "C", "to": "A", "color": "muted" },
+          { "from": "P", "to": "Q", "color": "secondary" },
+          { "from": "R", "to": "S", "color": "accent" }
+        ],
+        "showAxes": false,
+        "scale": 3.5,
+        "readouts": [
+          { "label": "2点間の距離 $\\mathrm{T}_1\\mathrm{T}_2$", "expr": "sqrt((t1x-t2x)^2 + (t1y-t2y)^2 + (t1z-t2z)^2)", "digits": 3 }
+        ]
+      }
     },
     {
       "id": "mathC-ex067",
@@ -147,7 +191,37 @@
           "explanation": "第11節で学ぶ平面の方程式（または外積による法線ベクトル）を習得した後は、検算やマーク試験で絶大なスピードを発揮します。"
         }
       ],
-      "tags": ["空間ベクトル", "共面条件", "成分計算", "平面の方程式"]
+      "tags": ["空間ベクトル", "共面条件", "成分計算", "平面の方程式"],
+      "interactiveVisual": {
+        "type": "vector_3d",
+        "title": "点 $\\mathrm{P}(4, 5, x)$ の $z$ 座標を動かして共面条件を確認",
+        "description": "スライダーで $x$ を動かすと点 $\\mathrm{P}$ が上下に動く。$x=6$ のとき点 $\\mathrm{P}$ が平面 $\\mathrm{ABC}$（青）上に乗ることを3Dで確かめよう。",
+        "params": [
+          { "name": "x", "label": "$x$（$\\mathrm{P}$ の $z$ 座標）", "min": 0, "max": 10, "step": 0.2, "value": 6 }
+        ],
+        "points": [
+          { "name": "A", "coord": ["1", "1", "0"], "color": "primary" },
+          { "name": "B", "coord": ["3", "4", "5"], "color": "primary" },
+          { "name": "C", "coord": ["1", "3", "6"], "color": "primary" },
+          { "name": "P0", "coord": ["4", "5", "6"], "hidden": true },
+          { "name": "P", "coord": ["4", "5", "x"], "color": "danger" }
+        ],
+        "segments": [
+          { "from": "A", "to": "B", "color": "primary" },
+          { "from": "A", "to": "C", "color": "primary" },
+          { "from": "B", "to": "C", "color": "primary" },
+          { "from": "P0", "to": "P", "dashed": true, "color": "danger" }
+        ],
+        "polygons": [
+          { "vertices": ["A", "B", "P0", "C"], "color": "primary", "opacity": 0.18 }
+        ],
+        "showAxes": true,
+        "scale": 8,
+        "readouts": [
+          { "label": "$x$ の値", "expr": "x", "digits": 1 },
+          { "label": "平面からのずれ $x-6$", "expr": "x - 6", "digits": 1 }
+        ]
+      }
     },
     {
       "id": "mathC-ex068",
@@ -298,7 +372,50 @@
           "explanation": "点 $\\mathrm{P, Q, R}$ がそれぞれ辺 $\\mathrm{OA, OB, OC}$ 上にある問題では、逆向きに代入するだけで未知数が $k$ の1文字になり、30秒で完答できる最強のテクニックです！"
         }
       ],
-      "tags": ["空間ベクトル", "直線と平面の交点", "共面条件", "高速別解"]
+      "tags": ["空間ベクトル", "直線と平面の交点", "共面条件", "高速別解"],
+      "interactiveVisual": {
+        "type": "vector_3d",
+        "title": "平面 $\\mathrm{PQR}$ と直線 $\\mathrm{OG}$ の交点 $\\mathrm{K}$",
+        "description": "スライダーで $k$（$\\overrightarrow{\\mathrm{OK}}=k\\overrightarrow{\\mathrm{OG}}$）を動かすと、点 $\\mathrm{K}$ が直線 $\\mathrm{OG}$ 上を動く。$k=\\frac{18}{29}\\approx 0.62$ で係数和 $s+t+u=1$ となり平面 $\\mathrm{PQR}$ を貫くことを確認しよう。",
+        "params": [
+          { "name": "k", "label": "$k$", "min": 0, "max": 1.2, "step": 0.02, "value": 0.62 }
+        ],
+        "vars": [
+          { "name": "gx", "expr": "(3 + 0.6 + 0.8)/3" },
+          { "name": "gy", "expr": "(2.8 + 0.8)/3" },
+          { "name": "gz", "expr": "2.6/3" }
+        ],
+        "points": [
+          { "name": "O", "coord": ["0", "0", "0"], "color": "muted" },
+          { "name": "A", "coord": ["3", "0", "0"], "color": "muted" },
+          { "name": "B", "coord": ["0.6", "2.8", "0"], "color": "muted" },
+          { "name": "C", "coord": ["0.8", "0.8", "2.6"], "color": "muted" },
+          { "name": "P", "coord": ["1.5", "0", "0"], "color": "primary" },
+          { "name": "Q", "coord": ["0.4", "1.8667", "0"], "color": "primary" },
+          { "name": "R", "coord": ["0.6", "0.6", "1.95"], "color": "primary" },
+          { "name": "G", "coord": ["gx", "gy", "gz"], "color": "accent" },
+          { "name": "K", "coord": ["k*gx", "k*gy", "k*gz"], "color": "danger" }
+        ],
+        "segments": [
+          { "from": "O", "to": "A", "color": "muted" },
+          { "from": "O", "to": "B", "color": "muted" },
+          { "from": "O", "to": "C", "color": "muted" },
+          { "from": "A", "to": "B", "color": "muted" },
+          { "from": "B", "to": "C", "color": "muted" },
+          { "from": "C", "to": "A", "color": "muted" },
+          { "from": "O", "to": "G", "dashed": true, "color": "accent" },
+          { "from": "O", "to": "K", "color": "danger" }
+        ],
+        "polygons": [
+          { "vertices": ["P", "Q", "R"], "color": "primary", "opacity": 0.25 }
+        ],
+        "showAxes": false,
+        "scale": 3.5,
+        "readouts": [
+          { "label": "$k$", "expr": "k", "digits": 2 },
+          { "label": "係数和 $s+t+u=\\frac{29}{18}k$", "expr": "29*k/18", "digits": 2 }
+        ]
+      }
     },
     {
       "id": "mathC-ex070",
@@ -374,7 +491,43 @@
           "explanation": "文字 $u$ を導入する必要すらなく、第1式で $t$ が綺麗に消えて $s=-1$ が暗算で出るため非常に爽快な解法です。"
         }
       ],
-      "tags": ["空間ベクトル", "直線と平面の交点", "内分比"]
+      "tags": ["空間ベクトル", "直線と平面の交点", "内分比"],
+      "interactiveVisual": {
+        "type": "vector_3d",
+        "title": "平面 $\\mathrm{PQR}$ と辺 $\\mathrm{AC}$ の交点 $\\mathrm{S}$",
+        "description": "スライダーで辺 $\\mathrm{AC}$ 上の内分比 $u$（$\\overrightarrow{\\mathrm{OS}}=(1-u)\\vec{a}+u\\vec{c}$）を動かしてみよう。$u=\\frac{2}{3}\\approx 0.67$（$\\mathrm{AS}:\\mathrm{SC}=2:1$）で平面 $\\mathrm{PQR}$ 上の交点と一致する。",
+        "params": [
+          { "name": "u", "label": "$u$（$\\mathrm{AC}$ 上の比）", "min": 0, "max": 1, "step": 0.02, "value": 0.66 }
+        ],
+        "points": [
+          { "name": "O", "coord": ["0", "0", "0"], "color": "muted" },
+          { "name": "A", "coord": ["3", "0", "0"], "color": "muted" },
+          { "name": "B", "coord": ["0.6", "2.8", "0"], "color": "muted" },
+          { "name": "C", "coord": ["0.8", "0.8", "2.6"], "color": "muted" },
+          { "name": "P", "coord": ["1.5", "0", "0"], "color": "primary" },
+          { "name": "Q", "coord": ["0.4", "1.8667", "0"], "color": "primary" },
+          { "name": "R", "coord": ["0.7", "1.8", "1.3"], "color": "primary" },
+          { "name": "S0", "coord": ["(3 + 2*0.8)/3", "(2*0.8)/3", "(2*2.6)/3"], "hidden": true },
+          { "name": "S", "coord": ["(1-u)*3 + u*0.8", "u*0.8", "u*2.6"], "color": "danger" }
+        ],
+        "segments": [
+          { "from": "O", "to": "A", "color": "muted" },
+          { "from": "O", "to": "B", "color": "muted" },
+          { "from": "O", "to": "C", "color": "muted" },
+          { "from": "A", "to": "B", "color": "muted" },
+          { "from": "B", "to": "C", "color": "muted" },
+          { "from": "C", "to": "A", "color": "accent" }
+        ],
+        "polygons": [
+          { "vertices": ["P", "Q", "R", "S0"], "color": "primary", "opacity": 0.22 }
+        ],
+        "showAxes": false,
+        "scale": 3.5,
+        "readouts": [
+          { "label": "$u$（$\\mathrm{AS}/\\mathrm{AC}$）", "expr": "u", "digits": 2 },
+          { "label": "$1-u$（$\\mathrm{SC}/\\mathrm{AC}$）", "expr": "1 - u", "digits": 2 }
+        ]
+      }
     },
     {
       "id": "mathC-ex071",
@@ -525,7 +678,50 @@
           "explanation": "もし (1) の計算でミスをしていても独立に (2) の正解・検算が一瞬で出せる知識として知っておくと非常に頼もしい定理です！"
         }
       ],
-      "tags": ["空間ベクトル", "平面に下ろした垂線", "体積2通り", "四平方の定理"]
+      "tags": ["空間ベクトル", "平面に下ろした垂線", "体積2通り", "四平方の定理"],
+      "interactiveVisual": {
+        "type": "vector_3d",
+        "title": "平面 $\\mathrm{ABC}$ 上の点 $\\mathrm{P}$ と垂線の足 $\\mathrm{H}$",
+        "description": "平面 $\\mathrm{ABC}$ 上の点 $\\mathrm{P}(s, 2t, 3(1-s-t))$ を動かしてみよう。$s=\\frac{36}{49}\\approx 0.73,\\ t=\\frac{9}{49}\\approx 0.18$ で内積 $\\overrightarrow{\\mathrm{OP}}\\cdot\\overrightarrow{\\mathrm{AB}},\\ \\overrightarrow{\\mathrm{OP}}\\cdot\\overrightarrow{\\mathrm{AC}}$ がともに $0$ となり、距離 $\\mathrm{OP}$ が最小値 $\\frac{6}{7}\\approx 0.86$（垂線の足 $\\mathrm{H}$）をとる。",
+        "params": [
+          { "name": "s", "label": "$s$", "min": 0, "max": 1, "step": 0.02, "value": 0.74 },
+          { "name": "t", "label": "$t$", "min": 0, "max": 1, "step": 0.02, "value": 0.18 }
+        ],
+        "vars": [
+          { "name": "u", "expr": "1 - s - t" },
+          { "name": "px", "expr": "s" },
+          { "name": "py", "expr": "2*t" },
+          { "name": "pz", "expr": "3*u" }
+        ],
+        "points": [
+          { "name": "O", "coord": ["0", "0", "0"], "color": "muted" },
+          { "name": "A", "coord": ["1", "0", "0"], "color": "primary" },
+          { "name": "B", "coord": ["0", "2", "0"], "color": "primary" },
+          { "name": "C", "coord": ["0", "0", "3"], "color": "primary" },
+          { "name": "H", "coord": ["36/49", "18/49", "12/49"], "color": "success" },
+          { "name": "P", "coord": ["px", "py", "pz"], "color": "danger" }
+        ],
+        "segments": [
+          { "from": "O", "to": "A", "color": "muted" },
+          { "from": "O", "to": "B", "color": "muted" },
+          { "from": "O", "to": "C", "color": "muted" },
+          { "from": "A", "to": "B", "color": "primary" },
+          { "from": "B", "to": "C", "color": "primary" },
+          { "from": "C", "to": "A", "color": "primary" },
+          { "from": "O", "to": "H", "dashed": true, "color": "success" },
+          { "from": "O", "to": "P", "color": "danger" }
+        ],
+        "polygons": [
+          { "vertices": ["A", "B", "C"], "color": "primary", "opacity": 0.2 }
+        ],
+        "showAxes": true,
+        "scale": 3.5,
+        "readouts": [
+          { "label": "$\\overrightarrow{\\mathrm{OP}}\\cdot\\overrightarrow{\\mathrm{AB}}$", "expr": "-px + 2*py", "digits": 2 },
+          { "label": "$\\overrightarrow{\\mathrm{OP}}\\cdot\\overrightarrow{\\mathrm{AC}}$", "expr": "-px + 3*pz", "digits": 2 },
+          { "label": "距離 $\\mathrm{OP}$", "expr": "sqrt(px^2 + py^2 + pz^2)", "digits": 2 }
+        ]
+      }
     },
     {
       "id": "mathC-ex073",
