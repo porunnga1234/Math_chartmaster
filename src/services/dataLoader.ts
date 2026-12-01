@@ -1,11 +1,24 @@
 import type { CatalogManifest, QuestionItem, SubjectId, UnitDataset } from '../types/question';
 
+declare global {
+  interface Window {
+    __INLINE_DATA__?: {
+      catalog: CatalogManifest;
+      units: Record<string, UnitDataset>;
+    };
+  }
+}
+
 let cachedCatalog: CatalogManifest | null = null;
 const unitCache = new Map<string, UnitDataset>();
 let allQuestionsCache: QuestionItem[] | null = null;
 
 export async function loadCatalog(): Promise<CatalogManifest> {
   if (cachedCatalog) return cachedCatalog;
+  if (typeof window !== 'undefined' && window.__INLINE_DATA__?.catalog) {
+    cachedCatalog = window.__INLINE_DATA__.catalog;
+    return cachedCatalog;
+  }
   const res = await fetch('./data/catalog.json');
   if (!res.ok) throw new Error('マスターカタログの読み込みに失敗しました。');
   cachedCatalog = (await res.json()) as CatalogManifest;
@@ -14,9 +27,14 @@ export async function loadCatalog(): Promise<CatalogManifest> {
 
 export async function loadUnitDataset(file: string): Promise<UnitDataset> {
   if (unitCache.has(file)) return unitCache.get(file)!;
-  const res = await fetch(`./data/${file}`);
-  if (!res.ok) throw new Error(`単元データ (${file}) の読み込みに失敗しました。`);
-  const dataset = (await res.json()) as UnitDataset;
+  let dataset: UnitDataset;
+  if (typeof window !== 'undefined' && window.__INLINE_DATA__?.units?.[file]) {
+    dataset = structuredClone(window.__INLINE_DATA__.units[file]);
+  } else {
+    const res = await fetch(`./data/${file}`);
+    if (!res.ok) throw new Error(`単元データ (${file}) の読み込みに失敗しました。`);
+    dataset = (await res.json()) as UnitDataset;
+  }
   // Sort by exampleNumber so later additions (e.g. Ex 75, 76, 86) automatically slot into order
   dataset.questions.sort((a, b) => a.exampleNumber - b.exampleNumber);
   dataset.questions = dataset.questions.map((q) => ({
