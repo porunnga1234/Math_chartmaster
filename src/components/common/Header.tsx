@@ -1,7 +1,7 @@
 import React from 'react';
-import { BookOpen, Compass, Home, Moon, SlidersHorizontal, Sun } from 'lucide-react';
+import { BookOpen, ClipboardCheck, Compass, Home, Moon, SlidersHorizontal, Sun } from 'lucide-react';
 
-export type ActiveTab = 'home' | 'chartbook';
+export type ActiveTab = 'home' | 'mocktest' | 'chartbook';
 
 interface HeaderProps {
   activeTab: ActiveTab;
@@ -45,6 +45,15 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <Home size={16} />
             <span className="nav-tab-label">演習</span>
+          </button>
+          <button
+            id="nav-tab-mocktest"
+            type="button"
+            className={`nav-tab-btn ${activeTab === 'mocktest' ? 'active' : ''}`}
+            onClick={() => onNavigate('mocktest')}
+          >
+            <ClipboardCheck size={16} />
+            <span className="nav-tab-label">模擬テスト</span>
           </button>
           <button
             id="nav-tab-chartbook"

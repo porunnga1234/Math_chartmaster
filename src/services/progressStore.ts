@@ -6,6 +6,7 @@ import type {
   StudyStoreData,
 } from '../types/progress';
 import type { TrapType } from '../types/question';
+import type { MockTestAttempt } from '../types/mockTest';
 
 const STORAGE_KEY = 'math_chartmaster_store_v1';
 
@@ -32,6 +33,7 @@ export function createInitialStore(): StudyStoreData {
     trapCounts: {},
     studyDays: [],
     totalSessionsCompleted: 0,
+    mockTestHistory: [],
     settings: { ...DEFAULT_SETTINGS },
   };
 }
@@ -47,6 +49,7 @@ export function loadStore(): StudyStoreData {
       trapCounts: parsed.trapCounts ?? {},
       studyDays: Array.isArray(parsed.studyDays) ? parsed.studyDays : [],
       totalSessionsCompleted: parsed.totalSessionsCompleted ?? 0,
+      mockTestHistory: Array.isArray(parsed.mockTestHistory) ? parsed.mockTestHistory : [],
       settings: { ...DEFAULT_SETTINGS, ...(parsed.settings ?? {}) },
     };
   } catch {
@@ -239,6 +242,20 @@ export function needsReview(p?: QuestionProgress): boolean {
   );
 }
 
+export function recordMockTestAttempt(
+  store: StudyStoreData,
+  attempt: MockTestAttempt
+): StudyStoreData {
+  const next: StudyStoreData = {
+    ...store,
+    mockTestHistory: [attempt, ...(store.mockTestHistory ?? [])].slice(0, 200),
+    studyDays: recordToday(store.studyDays),
+    totalSessionsCompleted: store.totalSessionsCompleted + 1,
+  };
+  saveStore(next);
+  return next;
+}
+
 export function exportStoreJson(store: StudyStoreData): string {
   return JSON.stringify(store, null, 2);
 }
@@ -254,6 +271,7 @@ export function importStoreJson(rawJson: string): StudyStoreData {
     trapCounts: parsed.trapCounts ?? {},
     studyDays: Array.isArray(parsed.studyDays) ? parsed.studyDays : [],
     totalSessionsCompleted: parsed.totalSessionsCompleted ?? 0,
+    mockTestHistory: Array.isArray(parsed.mockTestHistory) ? parsed.mockTestHistory : [],
     settings: { ...DEFAULT_SETTINGS, ...(parsed.settings ?? {}) },
   };
   saveStore(merged);

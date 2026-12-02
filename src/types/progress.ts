@@ -1,4 +1,5 @@
 import { TrapType } from './question';
+import type { MockTestAttempt } from './mockTest';
 
 export type StudyMode = 'approach' | 'practice';
 
@@ -41,6 +42,7 @@ export interface StudyStoreData {
   trapCounts: Partial<Record<TrapType, number>>;
   studyDays: string[]; // YYYY-MM-DD list for streak calculation
   totalSessionsCompleted: number;
+  mockTestHistory: MockTestAttempt[];
   settings: AppSettings;
 }
 

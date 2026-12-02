@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import type {
   CatalogManifest,
   QuestionItem,
+  SubjectId,
+  UnitCatalogEntry,
   UnitDataset,
 } from './types/question';
 import type {
@@ -9,23 +11,31 @@ import type {
   StudyMode,
   StudyStoreData,
 } from './types/progress';
+import type { MockTestPaper, MockTestRound } from './types/mockTest';
 import { loadAllAvailableQuestions } from './services/dataLoader';
 import {
   createInitialStore,
   incrementCompletedSessions,
   loadStore,
   recordApproachResult,
+  recordMockTestAttempt,
   recordPracticeResult,
   saveStore,
   toggleQuestionBookmark,
   updateAppSettings,
 } from './services/progressStore';
+import {
+  generateComprehensiveMockTest,
+  generateUnitMockTest,
+} from './services/mockTest/mockTestEngine';
 import { ActiveTab, Header } from './components/common/Header';
 import { StatsSettingsModal } from './components/common/StatsSettingsModal';
 import { HomePage } from './pages/HomePage';
 import { StudySessionPage } from './pages/StudySessionPage';
 import { ChartBookPage } from './pages/ChartBookPage';
 import { SessionSummaryPage } from './pages/SessionSummaryPage';
+import { MockTestHubPage } from './pages/MockTestHubPage';
+import { MockTestSessionPage } from './pages/MockTestSessionPage';
 
 type ViewState =
   | { kind: 'main'; tab: ActiveTab }
@@ -40,6 +50,11 @@ type ViewState =
       kind: 'summary';
       records: SessionRecordItem[];
       mode: StudyMode;
+    }
+  | {
+      kind: 'mockSession';
+      paper: MockTestPaper;
+      sessionKey: number;
     };
 
 export const App: React.FC = () => {
@@ -101,6 +116,27 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleStartUnitMock = (unit: UnitCatalogEntry, round: MockTestRound) => {
+    const paper = generateUnitMockTest(unit, round);
+    setView({
+      kind: 'mockSession',
+      paper,
+      sessionKey: Date.now(),
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleStartComprehensiveMock = (subjectId: SubjectId | 'all') => {
+    if (!catalog) return;
+    const paper = generateComprehensiveMockTest(catalog, subjectId, 'random');
+    setView({
+      kind: 'mockSession',
+      paper,
+      sessionKey: Date.now(),
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   if (loadingError) {
     return (
       <div className="main-container" style={{ textAlign: 'center', paddingTop: '4rem' }}>
@@ -123,7 +159,13 @@ export const App: React.FC = () => {
   return (
     <>
       <Header
-        activeTab={view.kind === 'main' ? view.tab : 'home'}
+        activeTab={
+          view.kind === 'main'
+            ? view.tab
+            : view.kind === 'mockSession'
+              ? 'mocktest'
+              : 'home'
+        }
         theme={store.settings.theme}
         onNavigate={(tab) => setView({ kind: 'main', tab })}
         onToggleTheme={() =>
@@ -145,6 +187,15 @@ export const App: React.FC = () => {
           selectedMode={selectedMode}
           onChangeMode={handleChangeMode}
           onStartSession={handleStartSession}
+        />
+      )}
+
+      {view.kind === 'main' && view.tab === 'mocktest' && (
+        <MockTestHubPage
+          catalog={catalog}
+          store={store}
+          onStartUnitMock={handleStartUnitMock}
+          onStartComprehensiveMock={handleStartComprehensiveMock}
         />
       )}
 
@@ -197,6 +248,45 @@ export const App: React.FC = () => {
           onBackHome={() => setView({ kind: 'main', tab: 'home' })}
         />
       )}
+
+      {view.kind === 'mockSession' && (() => {
+        const currentPaper = view.paper;
+        const unitEntry =
+          currentPaper.scope === 'unit' && currentPaper.unitId
+            ? catalog.units.find((u) => u.unitId === currentPaper.unitId)
+            : undefined;
+        const nextRound: MockTestRound | undefined =
+          unitEntry && currentPaper.round === 1
+            ? 2
+            : unitEntry && currentPaper.round === 2
+              ? 3
+              : unitEntry && currentPaper.round === 3
+                ? 'random'
+                : undefined;
+
+        return (
+          <MockTestSessionPage
+            key={view.sessionKey}
+            paper={currentPaper}
+            onSaveAttempt={(attempt) =>
+              setStore((prev) => recordMockTestAttempt(prev, attempt))
+            }
+            onNextRound={
+              unitEntry && nextRound !== undefined
+                ? () => handleStartUnitMock(unitEntry, nextRound)
+                : undefined
+            }
+            onRetryRandom={() => {
+              if (unitEntry) {
+                handleStartUnitMock(unitEntry, 'random');
+              } else {
+                handleStartComprehensiveMock(currentPaper.subjectId ?? 'all');
+              }
+            }}
+            onExit={() => setView({ kind: 'main', tab: 'mocktest' })}
+          />
+        );
+      })()}
 
       {settingsModalOpen && (
         <StatsSettingsModal
